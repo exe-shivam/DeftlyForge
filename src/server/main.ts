@@ -88,6 +88,16 @@ export function createForgeRequestHandler(
       if (!authorized) {
         return jsonResponse({ error: "Unauthorized" }, 401);
       }
+      const contentLength = Number.parseInt(
+        request.headers.get("content-length") || "0",
+        10,
+      );
+      if (Number.isFinite(contentLength) && contentLength > config.maxInputBytes) {
+        return jsonResponse(
+          { error: "Payload too large", code: "INPUT_TOO_LARGE" },
+          413,
+        );
+      }
     }
 
     try {

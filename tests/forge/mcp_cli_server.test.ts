@@ -179,6 +179,19 @@ describe("MCP server, CLI & authenticated HTTP API", () => {
         ),
       );
       expect(traversalRes.status).toBe(403);
+
+      const oversizedRes = await handler(
+        new Request("http://127.0.0.1:4310/api/projects", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer forge-secret-token",
+            "Content-Length": String(20 * 1024 * 1024),
+          },
+          body: JSON.stringify({ name: "TooLarge" }),
+        }),
+      );
+      expect(oversizedRes.status).toBe(413);
     } finally {
       db.close();
     }

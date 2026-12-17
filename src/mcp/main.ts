@@ -316,25 +316,28 @@ if (import.meta.main) {
   const db = openForgeDatabase(config.dbPath);
 
   const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
-  rl.on("line", async (line) => {
+  let queue: Promise<void> = Promise.resolve();
+  rl.on("line", (line) => {
     const trimmed = line.trim();
     if (!trimmed) return;
-    try {
-      const req = JSON.parse(trimmed) as JsonRpcRequest;
-      const res = await handleMcpRequest(db, config, req);
-      if (res) {
-        process.stdout.write(`${JSON.stringify(res)}\n`);
+    queue = queue.then(async () => {
+      try {
+        const req = JSON.parse(trimmed) as JsonRpcRequest;
+        const res = await handleMcpRequest(db, config, req);
+        if (res) {
+          process.stdout.write(`${JSON.stringify(res)}\n`);
+        }
+      } catch (err) {
+        const errRes: JsonRpcResponse = {
+          jsonrpc: "2.0",
+          id: null,
+          error: {
+            code: -32700,
+            message: err instanceof Error ? err.message : "Parse error",
+          },
+        };
+        process.stdout.write(`${JSON.stringify(errRes)}\n`);
       }
-    } catch (err) {
-      const errRes: JsonRpcResponse = {
-        jsonrpc: "2.0",
-        id: null,
-        error: {
-          code: -32700,
-          message: err instanceof Error ? err.message : "Parse error",
-        },
-      };
-      process.stdout.write(`${JSON.stringify(errRes)}\n`);
-    }
+    });
   });
 }
