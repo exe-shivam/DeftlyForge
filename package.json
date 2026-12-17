@@ -63,8 +63,8 @@
     "build:wasm": "RUSTFLAGS=\"--remap-path-prefix=$HOME=/home -C target-feature=+simd128\" cargo build --locked --profile wasm-release --target wasm32-unknown-unknown -p sculta-wasm && mkdir -p wasm && cp target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm wasm/sculta.wasm && (command -v wasm-opt >/dev/null 2>&1 && wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int wasm/sculta.wasm -o wasm/sculta.wasm || true)",
     "typecheck": "bunx tsc --noEmit",
     "test:forge": "bun test tests/forge",
-    "test:sculta": "node tests/boolean_nudge_policy.mjs && node tests/npm_smoke.mjs && node tests/npm_docs_examples.mjs",
-    "test": "bun run typecheck && bun run test:forge && bun run test:sculta",
+    "test": "node tests/boolean_nudge_policy.mjs && node tests/npm_smoke.mjs && node tests/npm_docs_examples.mjs",
+    "test:all": "bun run typecheck && bun run test:forge && bun run test",
     "serve": "bun run src/server/main.ts",
     "test:tear": "tear test tests/*.tear.ts --runs 100 --keep-going"
   },
