@@ -1,9 +1,9 @@
 {
-  "name": "sculta-3d",
-  "version": "0.4.8-dev",
-  "description": "Lightweight pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, ~0.8 MB WASM library, and MCP server.",
+  "name": "deftlyforge",
+  "version": "0.1.0",
+  "description": "An AI-assisted engineering workspace for CAD validation, manufacturing readiness, reproducible model builds and reviewable engineering artifacts — powered by Sculta.",
   "license": "GPL-3.0-or-later",
-  "author": "wrong-nebula",
+  "author": "Shivam Jaiswal <shivamkumarx100@gmail.com> (Deftly Solutions)",
   "type": "module",
   "main": "./lib/index.mjs",
   "types": "./lib/index.d.ts",
@@ -36,12 +36,16 @@
     "./wasm/sculta.wasm": "./wasm/sculta.wasm"
   },
   "bin": {
+    "deftlyforge": "src/cli/main.ts",
+    "deftlyforge-mcp": "src/mcp/main.ts",
     "sculta": "bin/sculta.mjs",
     "sculta-3d": "bin/sculta.mjs",
     "sculta-mcp": "bin/sculta-mcp.mjs",
     "sculta-3d-mcp": "bin/sculta-mcp.mjs"
   },
   "files": [
+    "src/",
+    "migrations/",
     "bin/",
     "lib/",
     "docs/",
@@ -51,11 +55,17 @@
     "AGENTS.md",
     "llms.txt",
     "README.md",
+    "NOTICE.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "scripts": {
     "build:wasm": "RUSTFLAGS=\"--remap-path-prefix=$HOME=/home -C target-feature=+simd128\" cargo build --locked --profile wasm-release --target wasm32-unknown-unknown -p sculta-wasm && mkdir -p wasm && cp target/wasm32-unknown-unknown/wasm-release/sculta_wasm.wasm wasm/sculta.wasm && (command -v wasm-opt >/dev/null 2>&1 && wasm-opt -Oz --enable-simd --enable-bulk-memory --enable-sign-ext --enable-mutable-globals --enable-nontrapping-float-to-int wasm/sculta.wasm -o wasm/sculta.wasm || true)",
-    "test": "node tests/boolean_nudge_policy.mjs && node tests/npm_smoke.mjs && node tests/npm_docs_examples.mjs",
+    "typecheck": "bunx tsc --noEmit",
+    "test:forge": "bun test tests/forge",
+    "test:sculta": "node tests/boolean_nudge_policy.mjs && node tests/npm_smoke.mjs && node tests/npm_docs_examples.mjs",
+    "test": "bun run typecheck && bun run test:forge && bun run test:sculta",
+    "serve": "bun run src/server/main.ts",
     "test:tear": "tear test tests/*.tear.ts --runs 100 --keep-going"
   },
   "keywords": [
@@ -77,16 +87,18 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wrong-nebula/sculta.git"
+    "url": "git+https://github.com/exe-shivam/DeftlyForge.git"
   },
-  "homepage": "https://github.com/wrong-nebula/sculta#readme",
+  "homepage": "https://github.com/exe-shivam/DeftlyForge#readme",
   "bugs": {
-    "url": "https://github.com/wrong-nebula/sculta/issues"
+    "url": "https://github.com/exe-shivam/DeftlyForge/issues"
   },
   "engines": {
     "node": ">=18.0.0"
   },
   "devDependencies": {
-    "@anomaly/tear": "^0.3.1"
+    "@anomaly/tear": "^0.3.1",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
   }
 }
