@@ -53,6 +53,22 @@ jobs:
       - name: Check tracked files for hardcoded local paths
         run: python3 scripts/check_local_paths.py
 
+  deftlyforge-tests:
+    name: DeftlyForge TypeScript & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.5
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Run DeftlyForge & Sculta tests
+        run: bun run test
+
   occt-step-verify:
     name: OpenCASCADE STEP B-Rep verification
     runs-on: ubuntu-latest
