@@ -1,0 +1,4 @@
+// DeftlyForge Example 1: Mounting Flange (unit: mm)
+flange = box(80, 80, 8)
+  | cut(cyl(14, 16))
+  | cut(cyl(4, 16), at=[(-26, -26, 0), (-26, 26, 0), (26, -26, 0), (26, 26, 0)])

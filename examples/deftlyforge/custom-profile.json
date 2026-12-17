@@ -1,0 +1,18 @@
+{
+  "name": "deftly-enclosure-gate",
+  "version": "1.0.0",
+  "description": "Example custom DeftlyForge validation profile for watertight enclosures with >= 1.5 mm wall thickness.",
+  "config": {
+    "requireWatertight": true,
+    "requireConsistentWinding": true,
+    "maxNonManifoldEdges": 0,
+    "maxBoundaryEdges": 0,
+    "maxDegenerateFaces": 0,
+    "maxNanVerts": 0,
+    "minWallThicknessMm": 1.5,
+    "maxFaceCount": 250000,
+    "maxLintWarnings": 0,
+    "failOnIntersectingContacts": true,
+    "exportFormats": ["png", "svg", "glb", "step"]
+  }
+}
