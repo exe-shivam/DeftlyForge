@@ -1,6 +1,6 @@
 import type { Database } from "bun:sqlite";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import type { DeftlyForgeConfig } from "../config/index.ts";
 import {
@@ -328,7 +328,10 @@ export async function runValidationJob(
         const outName = `${safeStem}.${fmt}`;
         const outAbs = join(artifactDir, outName);
         writeFileSync(outAbs, outBytes);
-        const outRel = relative(resolve(config.workspaceRoot), outAbs);
+        const outRel = relative(
+          realpathSync(resolve(config.workspaceRoot)),
+          outAbs,
+        );
         const outSha = createHash("sha256").update(outBytes).digest("hex");
         outputs.push({
           kind: fmt,

@@ -1,6 +1,6 @@
 import type { Database } from "bun:sqlite";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { extname, relative, resolve } from "node:path";
 import type { ScultaUnit } from "../../lib/index.d.ts";
 import type { DeftlyForgeConfig } from "../config/index.ts";
@@ -192,7 +192,7 @@ export function registerCadFile(
   assertInputSizeWithinLimit(bytes.byteLength, config.maxInputBytes, input.filePath);
 
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  const relPath = relative(resolve(config.workspaceRoot), safeAbsPath);
+  const relPath = relative(realpathSync(resolve(config.workspaceRoot)), safeAbsPath);
   const format = extname(safeAbsPath).slice(1).toLowerCase();
   const now = new Date().toISOString();
 
