@@ -14,4 +14,5 @@
 | Rust Workspace Tests | `cargo test --locked --release ...` | — | **BLOCKED** | `rustc` / `cargo` toolchain not installed in local environment. Configured in `.github/workflows/ci.yml`. |
 | Rust Clippy Lints | `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` | — | **BLOCKED** | `cargo` not installed locally. Configured in `.github/workflows/ci.yml`. |
 | WASM Rebuild from Source | `npm run build:wasm` | — | **BLOCKED** | Requires `cargo` + `wasm32-unknown-unknown` target; prebuilt `wasm/sculta.wasm` verified via `bun run test:sculta`. |
-| OpenCASCADE STEP B-Rep Check | `uv run ... python bench/verify_occt_step.py --suite` | — | **NOT RUN** | Requires native `sculta` release binary (`cargo build --release`). |
+| OpenCASCADE STEP B-Rep Check | `uv run ... python bench/verify_occt_step.py --suite` | — | **NOT RUN** (local) / **PASS** (CI) | Requires native `sculta` release binary locally; passed in GitHub Actions `occt-step-verify`. |
+| Live E2E Server, Batch Profiles, 7 MCP Tools, Concurrency & Format Matrix | `bun run verify_phase2.ts` (ephemeral workspace) | `0` | **PASS** | Verified live HTTP server, `401` auth gate, 4 built-in profiles, batch validation, `.step`/`.stl`/`.3mf`/`.glb` byte headers, STL/GLB re-import (`328` verts, watertight), 16 parallel HTTP/SQLite ops, and all 7 MCP tools over stdio JSON-RPC. |
