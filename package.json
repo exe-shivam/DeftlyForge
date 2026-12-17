@@ -1,6 +1,6 @@
 {
   "name": "deftlyforge",
-  "version": "0.1.0",
+  "version": "0.4.8-dev",
   "description": "An AI-assisted engineering workspace for CAD validation, manufacturing readiness, reproducible model builds and reviewable engineering artifacts — powered by Sculta.",
   "license": "GPL-3.0-or-later",
   "author": "Shivam Jaiswal <shivamkumarx100@gmail.com> (Deftly Solutions)",

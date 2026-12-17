@@ -277,8 +277,9 @@ export async function runValidationJob(
     engineMeta.wasmSha256,
   );
 
+  const realRoot = realpathSync(resolve(config.workspaceRoot));
   const artifactDir = resolve(
-    config.workspaceRoot,
+    realRoot,
     ".deftlyforge",
     "artifacts",
     jobId,
